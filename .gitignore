@@ -1,0 +1,22 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MLflow (base et artefacts locaux, non versionnés)
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Données : suivies par DVC, pas par Git
+/data/raw/*.csv
+/data/processed/*.csv
+
+# Sorties générées par le pipeline
+/models/*.joblib
+/reports/*.png
+
+# Divers
+.env
+outils/_journal.txt
