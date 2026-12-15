@@ -1,0 +1,5 @@
+# Tous les reglages du projet (rien n'est ecrit en dur dans le code).
+donnees:
+  url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+  brut: data/raw/telco.csv
+  md5: 3b0bfab28a8101b4e4fdd08025a5c235
