@@ -1,0 +1,7 @@
+# Dependances minimales de l'image Docker de l'API (memes versions que requirements.txt)
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+pyyaml==6.0.5
+fastapi==0.168.1
+uvicorn==0.57.0
