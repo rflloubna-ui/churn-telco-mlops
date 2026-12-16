@@ -197,3 +197,85 @@ stages:
       hash: md5
       md5: e8d3bf0ff999d47dfd76a1073ce164bc
       size: 220
+  expliquer:
+    cmd: python src/expliquer.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10bb3a2eae71700ddbed64b386f67283
+      size: 196080
+    - path: models/modele.joblib
+      hash: md5
+      md5: e50d731cd673c28c766e484a2fab7ecc
+      size: 120130
+    - path: src/expliquer.py
+      hash: md5
+      md5: d677cffef21602e09493880e3867bb8b
+      size: 4338
+    - path: src/metier.py
+      hash: md5
+      md5: 8efaa44677618cc087fd8df26bb6c42d
+      size: 3514
+    outs:
+    - path: reports/explicabilite.md
+      hash: md5
+      md5: f947b0c131b83ff6bc6f48e1ec60ae6f
+      size: 1597
+    - path: reports/shap.json
+      hash: md5
+      md5: f5253a388f0ef40115c2058825b283c9
+      size: 1815
+    - path: reports/shap_global.png
+      hash: md5
+      md5: 8e16fdd2618397b64c0a3a5436c94fb8
+      size: 37574
+    - path: reports/shap_local.png
+      hash: md5
+      md5: d1680d09ec709365f7a3cd4822e26197
+      size: 81037
+  surveiller:
+    cmd: python monitoring/derive.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10bb3a2eae71700ddbed64b386f67283
+      size: 196080
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 4e8c89c06860f520474fa1681d2a9141
+      size: 586298
+    - path: models/modele.joblib
+      hash: md5
+      md5: e50d731cd673c28c766e484a2fab7ecc
+      size: 120130
+    - path: monitoring/derive.py
+      hash: md5
+      md5: 47442855e0bc8673940ff128e26013eb
+      size: 5565
+    - path: reports/shap.json
+      hash: md5
+      md5: f5253a388f0ef40115c2058825b283c9
+      size: 1815
+    - path: reports/validation.json
+      hash: md5
+      md5: a6249d9d5a074386b0db0ac0e4263c17
+      size: 144
+    params:
+      params.yaml:
+        surveillance:
+          psi_attention: 0.1
+          psi_alerte: 0.2
+          baisse_auc_pr_max: 0.05
+          graine: 7
+          simulation:
+            hausse_prix: 0.15
+            part_vers_mensuel: 0.3
+    outs:
+    - path: monitoring/rapport_derive.json
+      hash: md5
+      md5: 58b976615c25fe99f72c86ef14a358f0
+      size: 1726
+    - path: monitoring/rapport_derive.md
+      hash: md5
+      md5: 76f4ed508140a3eb05022b8c7fc05d54
+      size: 1300

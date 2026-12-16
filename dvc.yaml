@@ -71,3 +71,36 @@ stages:
     metrics:
       - reports/ciblage_resume.json:
           cache: false
+
+  expliquer:
+    cmd: python src/expliquer.py
+    deps:
+      - data/processed/test.csv
+      - models/modele.joblib
+      - src/expliquer.py
+      - src/metier.py
+    outs:
+      - reports/explicabilite.md:
+          cache: false
+      - reports/shap.json:
+          cache: false
+    plots:
+      - reports/shap_global.png
+      - reports/shap_local.png
+
+  surveiller:
+    cmd: python monitoring/derive.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/modele.joblib
+      - reports/shap.json
+      - reports/validation.json
+      - monitoring/derive.py
+    params:
+      - surveillance
+    outs:
+      - monitoring/rapport_derive.md:
+          cache: false
+      - monitoring/rapport_derive.json:
+          cache: false

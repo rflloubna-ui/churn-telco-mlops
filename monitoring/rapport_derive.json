@@ -1,0 +1,64 @@
+{
+  "mois_normal": {
+    "psi": {
+      "MonthlyCharges": 0.0151,
+      "tenure": 0.0135,
+      "TotalCharges": 0.0092,
+      "OnlineBackup": 0.0045,
+      "StreamingTV": 0.0036,
+      "MultipleLines": 0.0035,
+      "PhoneService": 0.0025,
+      "StreamingMovies": 0.0008,
+      "TechSupport": 0.0008,
+      "Contract": 0.0005,
+      "DeviceProtection": 0.0004,
+      "OnlineSecurity": 0.0003,
+      "Dependents": 0.0003,
+      "PaymentMethod": 0.0003,
+      "InternetService": 0.0003,
+      "SeniorCitizen": 0.0003,
+      "gender": 0.0002,
+      "Partner": 0.0001,
+      "PaperlessBilling": 0.0
+    },
+    "psi_predictions": 0.015,
+    "part_cible_moyenne": 0.2644,
+    "auc_pr": 0.655,
+    "variables_en_alerte": [],
+    "reentrainement_recommande": false,
+    "raisons": []
+  },
+  "mois_derive": {
+    "psi": {
+      "MonthlyCharges": 0.9421,
+      "Contract": 0.0754,
+      "tenure": 0.0135,
+      "TotalCharges": 0.0092,
+      "OnlineBackup": 0.0045,
+      "StreamingTV": 0.0036,
+      "MultipleLines": 0.0035,
+      "PhoneService": 0.0025,
+      "StreamingMovies": 0.0008,
+      "TechSupport": 0.0008,
+      "DeviceProtection": 0.0004,
+      "OnlineSecurity": 0.0003,
+      "Dependents": 0.0003,
+      "PaymentMethod": 0.0003,
+      "InternetService": 0.0003,
+      "SeniorCitizen": 0.0003,
+      "gender": 0.0002,
+      "Partner": 0.0001,
+      "PaperlessBilling": 0.0
+    },
+    "psi_predictions": 0.0704,
+    "part_cible_moyenne": 0.2994,
+    "auc_pr": 0.6488,
+    "variables_en_alerte": [
+      "MonthlyCharges"
+    ],
+    "reentrainement_recommande": true,
+    "raisons": [
+      "derive sur une variable importante (SHAP) : MonthlyCharges"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "importance": {
+    "Contract": 0.8407,
+    "tenure": 0.3408,
+    "MonthlyCharges": 0.2799,
+    "OnlineSecurity": 0.1999,
+    "TechSupport": 0.1872,
+    "InternetService": 0.1802,
+    "PaymentMethod": 0.1158,
+    "TotalCharges": 0.0933,
+    "MultipleLines": 0.083,
+    "PaperlessBilling": 0.0788,
+    "OnlineBackup": 0.0699,
+    "StreamingTV": 0.0563,
+    "Dependents": 0.0451,
+    "StreamingMovies": 0.0399,
+    "SeniorCitizen": 0.0287,
+    "PhoneService": 0.0201,
+    "gender": 0.0044,
+    "Partner": 0.0019,
+    "DeviceProtection": 0.0
+  },
+  "locales": {
+    "fort": {
+      "client": "5178-LMXOP",
+      "probabilite": 0.8937,
+      "parti_reellement": true,
+      "contributions": {
+        "Contract": 0.934,
+        "tenure": 0.916,
+        "MonthlyCharges": 0.373,
+        "TechSupport": 0.261,
+        "OnlineSecurity": 0.206,
+        "InternetService": 0.201,
+        "TotalCharges": 0.188,
+        "PaymentMethod": 0.158
+      }
+    },
+    "moyen": {
+      "client": "3331-HQDTW",
+      "probabilite": 0.3493,
+      "parti_reellement": true,
+      "contributions": {
+        "Contract": 0.672,
+        "MonthlyCharges": 0.516,
+        "tenure": -0.287,
+        "OnlineSecurity": -0.224,
+        "InternetService": 0.207,
+        "TechSupport": 0.135,
+        "TotalCharges": -0.119,
+        "PaymentMethod": -0.098
+      }
+    },
+    "faible": {
+      "client": "4277-BWBML",
+      "probabilite": 0.006,
+      "parti_reellement": false,
+      "contributions": {
+        "Contract": -1.125,
+        "tenure": -0.828,
+        "MonthlyCharges": -0.432,
+        "TechSupport": -0.201,
+        "OnlineSecurity": -0.184,
+        "Dependents": -0.121,
+        "TotalCharges": -0.115,
+        "InternetService": -0.114
+      }
+    }
+  }
+}

@@ -37,3 +37,13 @@ equite:
 ciblage:
   clients_du_mois: data/processed/test.csv   # simulation : en production, l'extraction du mois
   mois: 2026-12
+
+surveillance:
+  psi_attention: 0.10      # 0,10 - 0,20 : a surveiller
+  psi_alerte: 0.20         # > 0,20 : derive importante
+  baisse_auc_pr_max: 0.05  # baisse tolere de l'AUC-PR quand les vrais departs sont connus
+  graine: 7
+  # Simulation d'un mois "derive" (les donnees reelles d'un nouveau mois ne sont pas disponibles)
+  simulation:
+    hausse_prix: 0.15            # +15 % sur la facture mensuelle
+    part_vers_mensuel: 0.30      # 30 % des contrats 1 an / 2 ans repassent sans engagement
