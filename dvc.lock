@@ -1,0 +1,199 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: data/raw/telco.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+    - path: src/metier.py
+      hash: md5
+      md5: 8efaa44677618cc087fd8df26bb6c42d
+      size: 3514
+    - path: src/preparer.py
+      hash: md5
+      md5: ec6d3ab68dab7de1a763e2e62c3856ba
+      size: 880
+    params:
+      params.yaml:
+        preparation:
+          part_validation: 0.2
+          part_test: 0.2
+          graine: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10bb3a2eae71700ddbed64b386f67283
+      size: 196080
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 4e8c89c06860f520474fa1681d2a9141
+      size: 586298
+    - path: data/processed/val.csv
+      hash: md5
+      md5: c27e851ea749eb38a9a1cb8158f35fdf
+      size: 196372
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 4e8c89c06860f520474fa1681d2a9141
+      size: 586298
+    - path: data/processed/val.csv
+      hash: md5
+      md5: c27e851ea749eb38a9a1cb8158f35fdf
+      size: 196372
+    - path: src/entrainer.py
+      hash: md5
+      md5: 69a61a3a76de15a3336d4e1b640314ca
+      size: 8158
+    - path: src/metier.py
+      hash: md5
+      md5: 8efaa44677618cc087fd8df26bb6c42d
+      size: 3514
+    params:
+      params.yaml:
+        campagne:
+          marge: 0.4
+          horizon_mois: 12
+          cout_offre: 30
+          taux_succes: 0.35
+        criteres.ecart_rappel_max: 0.1
+        entrainement:
+          experience: churn-telco
+          modele_registre: churn-telco
+          automl_budget_s: 60
+          logreg_C:
+          - 0.01
+          - 0.1
+          - 1.0
+          - 10.0
+          logreg_class_weight:
+          - none
+          - balanced
+          foret:
+          - - 200
+            - 6
+          - - 200
+            - 10
+          - - 400
+            - 8
+          - - 400
+            - 
+          boosting:
+          - - 0.05
+            - 3
+          - - 0.1
+            - 3
+          - - 0.05
+            - 6
+        equite:
+          groupe: SeniorCitizen
+          correction: true
+          marge: 0.02
+    outs:
+    - path: models/modele.joblib
+      hash: md5
+      md5: e50d731cd673c28c766e484a2fab7ecc
+      size: 120130
+    - path: models/modele.json
+      hash: md5
+      md5: 897237045ad444e998bc4b597dfa7a3f
+      size: 264
+    - path: reports/comparaison.md
+      hash: md5
+      md5: e2268b7fd7b4375cfc0e4b08a76e5b4c
+      size: 514
+    - path: reports/essais.csv
+      hash: md5
+      md5: 477bc4d1c70df30db9c149a0eb6bfac2
+      size: 1469
+    - path: reports/validation.json
+      hash: md5
+      md5: a6249d9d5a074386b0db0ac0e4263c17
+      size: 144
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10bb3a2eae71700ddbed64b386f67283
+      size: 196080
+    - path: models/modele.joblib
+      hash: md5
+      md5: e50d731cd673c28c766e484a2fab7ecc
+      size: 120130
+    - path: models/modele.json
+      hash: md5
+      md5: 897237045ad444e998bc4b597dfa7a3f
+      size: 264
+    - path: src/evaluer.py
+      hash: md5
+      md5: a3a6d023658dd30eacaffe4b0f42b600
+      size: 5887
+    - path: src/metier.py
+      hash: md5
+      md5: 8efaa44677618cc087fd8df26bb6c42d
+      size: 3514
+    params:
+      params.yaml:
+        campagne:
+          marge: 0.4
+          horizon_mois: 12
+          cout_offre: 30
+          taux_succes: 0.35
+        criteres:
+          auc_pr_min: 0.6
+          ecart_rappel_max: 0.1
+    outs:
+    - path: reports/courbe_gain.png
+      hash: md5
+      md5: 26904f30fbe8654aa62b01cf35166d39
+      size: 42803
+    - path: reports/evaluation.json
+      hash: md5
+      md5: ba6f0fc30ed4e83ff0f44a651ec75142
+      size: 1148
+    - path: reports/metrics.json
+      hash: md5
+      md5: c9a6e4af16bb3a7455dc0b0e4d18e673
+      size: 518
+  cibler:
+    cmd: python src/cibler.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10bb3a2eae71700ddbed64b386f67283
+      size: 196080
+    - path: models/modele.json
+      hash: md5
+      md5: 897237045ad444e998bc4b597dfa7a3f
+      size: 264
+    - path: reports/metrics.json
+      hash: md5
+      md5: c9a6e4af16bb3a7455dc0b0e4d18e673
+      size: 518
+    - path: src/cibler.py
+      hash: md5
+      md5: 43b5ddf708de1637de6fcdaa5a24663d
+      size: 2399
+    - path: src/metier.py
+      hash: md5
+      md5: 8efaa44677618cc087fd8df26bb6c42d
+      size: 3514
+    params:
+      params.yaml:
+        ciblage:
+          clients_du_mois: data/processed/test.csv
+          mois: 2026-12
+    outs:
+    - path: reports/ciblage.csv
+      hash: md5
+      md5: a1f980d62928b901a64e83f0a36f21ee
+      size: 76086
+    - path: reports/ciblage_resume.json
+      hash: md5
+      md5: e8d3bf0ff999d47dfd76a1073ce164bc
+      size: 220

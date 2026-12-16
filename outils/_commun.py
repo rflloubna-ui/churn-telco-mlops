@@ -12,9 +12,10 @@ TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 def log(msg):
     ligne = f"{datetime.datetime.now():%H:%M:%S} {msg}"
-    print(ligne, flush=True)
     with open(JOURNAL, "a", encoding="utf-8") as f:
         f.write(ligne + "\n")
+    # la console Windows (cp1252) ne sait pas afficher certains caracteres de DVC
+    print(ligne.encode("ascii", "replace").decode("ascii"), flush=True)
 
 
 def env():
@@ -22,6 +23,7 @@ def env():
     e["PATH"] = str(SCRIPTS) + os.pathsep + e.get("PATH", "")
     e["PYTHONIOENCODING"] = "utf-8"
     e["PYTHONUNBUFFERED"] = "1"
+    e["MLFLOW_DISABLE_AGENT_HINT"] = "1"
     return e
 
 

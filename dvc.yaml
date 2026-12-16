@@ -1,0 +1,73 @@
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+      - data/raw/telco.csv
+      - src/preparer.py
+      - src/metier.py
+    params:
+      - preparation
+    outs:
+      - data/processed/train.csv
+      - data/processed/val.csv
+      - data/processed/test.csv
+
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/val.csv
+      - src/entrainer.py
+      - src/metier.py
+    params:
+      - campagne
+      - entrainement
+      - equite
+      - criteres.ecart_rappel_max
+    outs:
+      - models/modele.joblib
+      - models/modele.json:
+          cache: false
+      - reports/comparaison.md:
+          cache: false
+      - reports/essais.csv:
+          cache: false
+    metrics:
+      - reports/validation.json:
+          cache: false
+
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+      - data/processed/test.csv
+      - models/modele.joblib
+      - models/modele.json
+      - src/evaluer.py
+      - src/metier.py
+    params:
+      - campagne
+      - criteres
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - reports/evaluation.json:
+          cache: false
+    plots:
+      - reports/courbe_gain.png
+
+  cibler:
+    cmd: python src/cibler.py
+    deps:
+      - models/modele.json
+      - reports/metrics.json
+      - src/cibler.py
+      - src/metier.py
+      - data/processed/test.csv
+    params:
+      - ciblage
+    outs:
+      - reports/ciblage.csv
+    metrics:
+      - reports/ciblage_resume.json:
+          cache: false

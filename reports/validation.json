@@ -1,0 +1,8 @@
+{
+  "val_auc_pr": 0.6457,
+  "val_roc_auc": 0.8396,
+  "val_f1": 0.6457,
+  "val_rappel": 0.7139,
+  "val_gain": 22040.196,
+  "seuil": 0.35
+}

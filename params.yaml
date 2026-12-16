@@ -3,3 +3,37 @@ donnees:
   url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
   brut: data/raw/telco.csv
   md5: 3b0bfab28a8101b4e4fdd08025a5c235
+
+preparation:
+  part_validation: 0.2   # sert a choisir le modele et le seuil
+  part_test: 0.2         # n'est regarde qu'a l'evaluation finale
+  graine: 42
+
+# Hypotheses economiques de la campagne de retention (a valider avec le metier)
+campagne:
+  marge: 0.40            # part de la facture mensuelle qui est de la marge
+  horizon_mois: 12       # valeur d'un client garde = 12 mois de marge
+  cout_offre: 30         # cout d'une offre de retention envoyee (remise, appel)
+  taux_succes: 0.35      # part des clients sur le depart qui restent grace a l'offre
+
+entrainement:
+  experience: churn-telco
+  modele_registre: churn-telco
+  automl_budget_s: 60
+  logreg_C: [0.01, 0.1, 1.0, 10.0]
+  logreg_class_weight: [none, balanced]
+  foret: [[200, 6], [200, 10], [400, 8], [400, null]]
+  boosting: [[0.05, 3], [0.1, 3], [0.05, 6]]
+
+criteres:
+  auc_pr_min: 0.60
+  ecart_rappel_max: 0.10
+
+equite:
+  groupe: SeniorCitizen   # groupe surveille (clients seniors / non seniors)
+  correction: true        # un seuil par groupe pour egaliser le rappel
+  marge: 0.02             # sur la validation on vise ecart <= 0.10 - 0.02
+
+ciblage:
+  clients_du_mois: data/processed/test.csv   # simulation : en production, l'extraction du mois
+  mois: 2026-12

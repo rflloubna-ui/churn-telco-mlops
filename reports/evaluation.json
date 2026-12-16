@@ -1,0 +1,46 @@
+{
+  "modele": "gradient_boosting-13",
+  "version_registre": 1,
+  "seuil": 0.35,
+  "seuils_groupe": {
+    "No": 0.22,
+    "Yes": 0.36
+  },
+  "auc_pr": 0.6550086980831029,
+  "roc_auc": 0.8440672711772457,
+  "f1": 0.6111675126903553,
+  "precision": 0.49263502454991814,
+  "rappel": 0.8048128342245989,
+  "clients_cibles": 611,
+  "clients_test": 1409,
+  "gain_campagne": 19124.088000000003,
+  "gain_ciblage_aleatoire": 1496.5085535841026,
+  "gain_tout_le_monde": 3451.0319999999992,
+  "equite": {
+    "SeniorCitizen": {
+      "rappel_par_groupe": {
+        "No": 0.8007246376811594,
+        "Yes": 0.8163265306122449
+      },
+      "ecart": 0.015601892931085493
+    },
+    "gender": {
+      "rappel_par_groupe": {
+        "Female": 0.7875647668393783,
+        "Male": 0.8232044198895028
+      },
+      "ecart": 0.03563965305012451
+    },
+    "sans_correction": {
+      "gain": 20290.440000000002,
+      "ecart": 0.13087843833185453
+    }
+  },
+  "criteres": {
+    "auc_pr_suffisante": true,
+    "gain_positif": true,
+    "mieux_que_le_hasard": true,
+    "ecart_rappel_senior_ok": true
+  },
+  "valide": true
+}

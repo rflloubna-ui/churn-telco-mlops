@@ -1,0 +1,12 @@
+{
+  "run": "gradient_boosting-13",
+  "run_id": "c1cc9b4c0c514c92aa094f5bde80e35b",
+  "famille": "gradient_boosting",
+  "version_registre": 1,
+  "seuil": 0.35,
+  "groupe_equite": "SeniorCitizen",
+  "seuils_groupe": {
+    "No": 0.22,
+    "Yes": 0.36
+  }
+}

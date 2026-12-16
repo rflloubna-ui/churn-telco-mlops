@@ -1,0 +1,20 @@
+{
+  "modele": "gradient_boosting-13",
+  "version_registre": 1,
+  "seuil": 0.35,
+  "auc_pr": 0.655,
+  "roc_auc": 0.8441,
+  "f1": 0.6112,
+  "precision": 0.4926,
+  "rappel": 0.8048,
+  "clients_cibles": 611,
+  "clients_test": 1409,
+  "gain_campagne": 19124.088,
+  "gain_ciblage_aleatoire": 1496.5086,
+  "gain_tout_le_monde": 3451.032,
+  "valide": true,
+  "ecart_rappel_senior": 0.0156,
+  "gain_sans_correction": 20290.44,
+  "ecart_rappel_senior_sans_correction": 0.1309,
+  "ecart_rappel_genre": 0.0356
+}

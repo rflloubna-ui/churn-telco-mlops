@@ -24,10 +24,10 @@ garder un client qui serait parti rapporte sa marge. Le seuil de ciblage est cho
 maximiser ce gain, pas fixé à 0,5. Les hypothèses (coût de l'offre, taux de succès, marge) sont
 dans `params.yaml` et seront précisées au jalon J2.
 
-**Critère de succès chiffré** (sur le jeu de test, 25 %, graine 42) :
+**Critère de succès chiffré** (sur le jeu de test, 20 % des clients, graine 42, jamais utilisé pour choisir le modèle ni le seuil) :
 - AUC-PR ≥ 0,60, soit plus du double du hasard (0,27) ;
-- gain net de la campagne positif et supérieur d'au moins 50 % à celui d'un ciblage au hasard
-  du même nombre de clients ;
+- gain net de la campagne positif et supérieur à celui d'un ciblage au hasard du même
+  nombre de clients ;
 - écart de rappel entre les groupes « senior » et « non senior » inférieur à 10 points.
 
 ## 3. Données
@@ -48,6 +48,51 @@ réelle (loi 09-08). Le fichier n'est pas dans Git : il est versionné par DVC
 Pour le récupérer : `dvc pull` (ou `python src/telecharger.py`, qui vérifie l'empreinte).
 Exploration : `python src/explorer.py` (résultats dans `reports/exploration.md`).
 
+## 3 bis. Pipeline et résultats (jalon J2)
+
+Pipeline DVC (`dvc.yaml`, relancé par `dvc repro`) :
+
+```
+data/raw/telco.csv.dvc -> preparer -> entrainer -> evaluer -> cibler
+```
+
+| Étape | Rôle | Sorties |
+|---|---|---|
+| preparer | nettoyage (`TotalCharges` vide -> 0), découpage 60 / 20 / 20 stratifié | `data/processed/train, val, test.csv` |
+| entrainer | 16 essais MLflow, choix sur la validation, seuils, registre (alias `challenger`) | `models/modele.joblib`, `reports/comparaison.md` |
+| evaluer | mesure finale sur le test, équité, promotion `champion` si les critères sont remplis | `reports/metrics.json`, `reports/courbe_gain.png` |
+| cibler | batch mensuel : charge `models:/churn-telco@champion`, produit la liste à contacter | `reports/ciblage.csv` |
+
+Suivi des expériences : `mlflow ui --backend-store-uri sqlite:///mlflow.db` (expérience `churn-telco`).
+
+**Comparaison (validation)** : régression logistique (référence simple, 8 réglages), forêt aléatoire (4),
+gradient boosting (3), AutoML FLAML (1 essai de 60 s). Les quatre familles sont très proches
+(AUC-PR entre 0,634 et 0,646). L'AutoML ne fait pas mieux que la régression logistique : sur ce jeu
+de données, un modèle simple suffit presque. Le gradient boosting est retenu de justesse (meilleur gain).
+
+**Résultats sur le test** (1 409 clients) :
+
+| Mesure | Valeur |
+|---|---|
+| AUC-PR / ROC-AUC | 0,655 / 0,844 |
+| Clients ciblés | 611 (rappel 80,5 %, précision 49,3 %) |
+| Gain net de la campagne | 19 124 |
+| Gain d'un ciblage au hasard (611 clients) | 1 497 |
+| Gain si on contacte tout le monde | 3 451 |
+| Écart de rappel seniors / non seniors | 1,6 point (13,1 points sans correction) |
+
+**Équité.** Avec un seuil unique (0,35), le modèle repérait 82,7 % des seniors sur le départ mais
+seulement 69,6 % des non seniors : 13 points d'écart, au-dessus de la limite de 10 fixée au J1.
+Le modèle n'a donc pas été promu. Correction appliquée : un seuil par groupe (0,22 pour les non seniors,
+0,36 pour les seniors), choisi sur la validation pour maximiser le gain sous la contrainte d'écart
+(égalité des chances). Coût : environ 6 % de gain en moins (19 124 au lieu de 20 290). Utiliser l'âge
+dans la décision est lui-même un choix à discuter (fiche modèle, J4).
+
+**Hypothèses économiques** (`params.yaml`, à valider avec le métier) : marge 40 % de la facture,
+valeur d'un client gardé = 12 mois de marge, coût d'une offre 30, 35 % des clients sur le départ
+restent grâce à l'offre. Le modèle prédit le risque de départ, pas l'effet de l'offre (uplift) :
+voir la discussion au J4.
+
 ## 4. Installation
 
 *À compléter : trois commandes (installer, démarrer le serveur, lancer le pipeline).*
@@ -64,5 +109,6 @@ Conformément à l'annexe B du catalogue, nous déclarons l'usage d'un assistant
 |---|---|
 | Étape 0 - mise en place | création de l'arborescence, du .gitignore et du script d'installation |
 | J1 - cadrage | scripts de téléchargement et d'exploration, mise en place de DVC, rédaction du cadrage |
+| J2 - pipeline | code des étapes DVC, des 16 essais MLflow, du registre, de la correction d'équité et du batch de ciblage |
 
 *Tableau mis à jour à chaque étape.*

@@ -1,0 +1,12 @@
+{
+  "mois": "2026-12",
+  "modele_version": 1,
+  "seuils": {
+    "No": 0.22,
+    "Yes": 0.36
+  },
+  "clients_analyses": 1409,
+  "clients_a_contacter": 611,
+  "cout_campagne": 18330,
+  "gain_attendu": 20142.84
+}

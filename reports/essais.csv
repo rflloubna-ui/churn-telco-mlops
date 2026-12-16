@@ -1,0 +1,17 @@
+run,famille,val_auc_pr,val_roc_auc,val_f1,val_rappel,val_gain,seuil,duree_entrainement_s
+reference_logreg-01,reference_logreg,0.644,0.8349,0.633,0.754,21815.316,0.3,0.211
+reference_logreg-02,reference_logreg,0.6439,0.8352,0.6399,0.7246,21870.78,0.57,0.1033
+reference_logreg-03,reference_logreg,0.6421,0.8356,0.6238,0.7914,21903.156,0.26,0.078
+reference_logreg-04,reference_logreg,0.6427,0.836,0.6251,0.7914,21881.928,0.5,0.0979
+reference_logreg-05,reference_logreg,0.6424,0.836,0.6191,0.8128,21901.752,0.24,0.0795
+reference_logreg-06,reference_logreg,0.6425,0.8363,0.6201,0.8182,22002.24,0.46,0.099
+reference_logreg-07,reference_logreg,0.6428,0.8366,0.6218,0.7914,21859.272,0.26,0.1023
+reference_logreg-08,reference_logreg,0.6432,0.8369,0.6194,0.8182,21972.24,0.46,0.1066
+foret_aleatoire-09,foret_aleatoire,0.642,0.8386,0.6367,0.738,21932.532,0.35,0.6518
+foret_aleatoire-10,foret_aleatoire,0.636,0.8362,0.631,0.7727,21935.304,0.3,0.6971
+foret_aleatoire-11,foret_aleatoire,0.6409,0.8387,0.6318,0.7112,21594.144,0.36,1.2168
+foret_aleatoire-12,foret_aleatoire,0.6352,0.8354,0.6263,0.7888,21712.56,0.28,1.2081
+gradient_boosting-13,gradient_boosting,0.6457,0.8396,0.6457,0.7139,22040.196,0.35,0.3571
+gradient_boosting-14,gradient_boosting,0.6435,0.8371,0.6264,0.7487,21751.188,0.31,0.1967
+gradient_boosting-15,gradient_boosting,0.6356,0.8372,0.6139,0.8396,21634.812,0.22,0.4277
+automl_flaml-16,automl_flaml,0.6336,0.8327,0.6236,0.7353,21849.108,0.33,60.078
