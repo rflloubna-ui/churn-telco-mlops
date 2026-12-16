@@ -93,9 +93,52 @@ valeur d'un client gardé = 12 mois de marge, coût d'une offre 30, 35 % des cli
 restent grâce à l'offre. Le modèle prédit le risque de départ, pas l'effet de l'offre (uplift) :
 voir la discussion au J4.
 
+## 3 ter. Service (jalon J3)
+
+**API** (`api/main.py`, FastAPI) :
+
+| Route | Clé | Rôle |
+|---|---|---|
+| `GET /sante` | non | état du service et version du modèle |
+| `POST /predire` | oui | un client -> probabilité de départ, décision, gain attendu de l'offre |
+| `POST /predire_lot` | oui | jusqu'à 1 000 clients |
+| `GET /metriques` | oui | nombre d'appels, latence p50 / p95 |
+
+- Validation Pydantic : valeurs autorisées pour chaque champ, bornes (ancienneté 0-120 mois, facture 0-500),
+  champs en trop refusés, cohérence (pas de services internet sans internet). Erreur 422 sinon.
+- Authentification : clé dans l'en-tête `X-API-Key`, lue dans la variable `API_KEY` (fichier `.env`,
+  jamais versionné). Sans clé : 401. Le service refuse de démarrer si la clé n'est pas définie.
+- Latence : en-tête `X-Latence-ms` sur chaque réponse et route `/metriques`.
+
+**Tests** (`python -m pytest -v`) : 13 tests (santé, clé absente ou fausse, prédiction, sens du modèle,
+5 entrées invalides, champ manquant, lot, latence). Latence mesurée sur le PC de développement :
+p95 = 72 ms en direct, p95 = 58 ms par HTTP dans le conteneur Docker (objectif < 100 ms).
+
+**Docker** : `docker build -t churn-telco-api:1.0 .` puis
+`docker run -d --name churn-api -p 8000:8000 -e API_KEY=<cle> churn-telco-api:1.0`.
+Les couches sont ordonnées pour le cache (base, dépendances, code, modèle) : une modification du code
+ou un nouveau modèle ne réinstalle pas les dépendances (reconstruction en 4 s au lieu de plusieurs minutes).
+Image de 675 Mo, utilisateur non root, contrôle de santé intégré.
+
+**Interface web** (`streamlit run web/app.py`, avec `API_URL` et `API_KEY`) pour l'équipe marketing :
+formulaire d'un client en français ou envoi du fichier des clients du mois, téléchargement de la liste
+à contacter. Affiche la version du modèle. Si l'API est arrêtée, l'interface affiche « Hors ligne »
+avec un bouton Réessayer au lieu de planter ; clé refusée, délai dépassé et saisies invalides donnent
+un message clair.
+
 ## 4. Installation
 
-*À compléter : trois commandes (installer, démarrer le serveur, lancer le pipeline).*
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+dvc pull            # ou : python src/telecharger.py puis dvc repro
+dvc repro           # preparer -> entrainer -> evaluer -> cibler
+python -m pytest -v
+docker build -t churn-telco-api:1.0 .
+docker run -d --name churn-api -p 8000:8000 -e API_KEY=<cle> churn-telco-api:1.0
+$env:API_KEY="<cle>"; streamlit run web/app.py
+```
 
 ## 5. Architecture
 
@@ -110,5 +153,6 @@ Conformément à l'annexe B du catalogue, nous déclarons l'usage d'un assistant
 | Étape 0 - mise en place | création de l'arborescence, du .gitignore et du script d'installation |
 | J1 - cadrage | scripts de téléchargement et d'exploration, mise en place de DVC, rédaction du cadrage |
 | J2 - pipeline | code des étapes DVC, des 16 essais MLflow, du registre, de la correction d'équité et du batch de ciblage |
+| J3 - service | code de l'API, des tests, du Dockerfile et de l'interface Streamlit |
 
 *Tableau mis à jour à chaque étape.*
